@@ -41,6 +41,26 @@ public class VcResources  {
   private String memRequests = null;
 
   /**
+   * The GPU requests for VC for running spark jobs.
+   **/
+  private String gpuRequests = null;
+
+  /**
+   * The guaranteed CPU requests for VC for running spark jobs.
+   **/
+  private String guaranteedCpuRequests = null;
+
+  /**
+   * The guaranteed Memory requests for VC for running spark jobs.
+   **/
+  private String guaranteedMemoryRequests = null;
+
+  /**
+   * The guaranteed GPU requests for VC for running spark jobs.
+   **/
+  private String guaranteedGpuRequests = null;
+
+  /**
    * Actual CPU request for the VC. This accounts for other dex apps(eg. livy, airflow), that run in the virtual cluster.
    **/
   private String actualCpuRequests = null;
@@ -82,6 +102,74 @@ public class VcResources  {
    **/
   public void setMemRequests(String memRequests) {
     this.memRequests = memRequests;
+  }
+
+  /**
+   * Getter for gpuRequests.
+   * The GPU requests for VC for running spark jobs.
+   **/
+  @JsonProperty("gpuRequests")
+  public String getGpuRequests() {
+    return gpuRequests;
+  }
+
+  /**
+   * Setter for gpuRequests.
+   * The GPU requests for VC for running spark jobs.
+   **/
+  public void setGpuRequests(String gpuRequests) {
+    this.gpuRequests = gpuRequests;
+  }
+
+  /**
+   * Getter for guaranteedCpuRequests.
+   * The guaranteed CPU requests for VC for running spark jobs.
+   **/
+  @JsonProperty("guaranteedCpuRequests")
+  public String getGuaranteedCpuRequests() {
+    return guaranteedCpuRequests;
+  }
+
+  /**
+   * Setter for guaranteedCpuRequests.
+   * The guaranteed CPU requests for VC for running spark jobs.
+   **/
+  public void setGuaranteedCpuRequests(String guaranteedCpuRequests) {
+    this.guaranteedCpuRequests = guaranteedCpuRequests;
+  }
+
+  /**
+   * Getter for guaranteedMemoryRequests.
+   * The guaranteed Memory requests for VC for running spark jobs.
+   **/
+  @JsonProperty("guaranteedMemoryRequests")
+  public String getGuaranteedMemoryRequests() {
+    return guaranteedMemoryRequests;
+  }
+
+  /**
+   * Setter for guaranteedMemoryRequests.
+   * The guaranteed Memory requests for VC for running spark jobs.
+   **/
+  public void setGuaranteedMemoryRequests(String guaranteedMemoryRequests) {
+    this.guaranteedMemoryRequests = guaranteedMemoryRequests;
+  }
+
+  /**
+   * Getter for guaranteedGpuRequests.
+   * The guaranteed GPU requests for VC for running spark jobs.
+   **/
+  @JsonProperty("guaranteedGpuRequests")
+  public String getGuaranteedGpuRequests() {
+    return guaranteedGpuRequests;
+  }
+
+  /**
+   * Setter for guaranteedGpuRequests.
+   * The guaranteed GPU requests for VC for running spark jobs.
+   **/
+  public void setGuaranteedGpuRequests(String guaranteedGpuRequests) {
+    this.guaranteedGpuRequests = guaranteedGpuRequests;
   }
 
   /**
@@ -133,6 +221,18 @@ public class VcResources  {
     if (!Objects.equals(this.memRequests, vcResources.memRequests)) {
       return false;
     }
+    if (!Objects.equals(this.gpuRequests, vcResources.gpuRequests)) {
+      return false;
+    }
+    if (!Objects.equals(this.guaranteedCpuRequests, vcResources.guaranteedCpuRequests)) {
+      return false;
+    }
+    if (!Objects.equals(this.guaranteedMemoryRequests, vcResources.guaranteedMemoryRequests)) {
+      return false;
+    }
+    if (!Objects.equals(this.guaranteedGpuRequests, vcResources.guaranteedGpuRequests)) {
+      return false;
+    }
     if (!Objects.equals(this.actualCpuRequests, vcResources.actualCpuRequests)) {
       return false;
     }
@@ -144,7 +244,7 @@ public class VcResources  {
 
   @Override
   public int hashCode() {
-    return Objects.hash(cpuRequests, memRequests, actualCpuRequests, actualMemoryRequests);
+    return Objects.hash(cpuRequests, memRequests, gpuRequests, guaranteedCpuRequests, guaranteedMemoryRequests, guaranteedGpuRequests, actualCpuRequests, actualMemoryRequests);
   }
 
   @Override
@@ -153,6 +253,10 @@ public class VcResources  {
     sb.append("class VcResources {\n");
     sb.append("    cpuRequests: ").append(toIndentedString(cpuRequests)).append("\n");
     sb.append("    memRequests: ").append(toIndentedString(memRequests)).append("\n");
+    sb.append("    gpuRequests: ").append(toIndentedString(gpuRequests)).append("\n");
+    sb.append("    guaranteedCpuRequests: ").append(toIndentedString(guaranteedCpuRequests)).append("\n");
+    sb.append("    guaranteedMemoryRequests: ").append(toIndentedString(guaranteedMemoryRequests)).append("\n");
+    sb.append("    guaranteedGpuRequests: ").append(toIndentedString(guaranteedGpuRequests)).append("\n");
     sb.append("    actualCpuRequests: ").append(toIndentedString(actualCpuRequests)).append("\n");
     sb.append("    actualMemoryRequests: ").append(toIndentedString(actualMemoryRequests)).append("\n");
     sb.append("}");

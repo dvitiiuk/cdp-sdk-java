@@ -127,6 +127,11 @@ public class VcDescription  {
   private SmtpConfigResponse smtpConfig = null;
 
   /**
+   * Lock status of the Virtual Cluster.
+   **/
+  private String lockMode = null;
+
+  /**
    * Tier of the Virtual Cluster.
    **/
   private String vcTier = null;
@@ -448,6 +453,23 @@ public class VcDescription  {
   }
 
   /**
+   * Getter for lockMode.
+   * Lock status of the Virtual Cluster.
+   **/
+  @JsonProperty("lockMode")
+  public String getLockMode() {
+    return lockMode;
+  }
+
+  /**
+   * Setter for lockMode.
+   * Lock status of the Virtual Cluster.
+   **/
+  public void setLockMode(String lockMode) {
+    this.lockMode = lockMode;
+  }
+
+  /**
    * Getter for vcTier.
    * Tier of the Virtual Cluster.
    **/
@@ -561,6 +583,9 @@ public class VcDescription  {
     if (!Objects.equals(this.smtpConfig, vcDescription.smtpConfig)) {
       return false;
     }
+    if (!Objects.equals(this.lockMode, vcDescription.lockMode)) {
+      return false;
+    }
     if (!Objects.equals(this.vcTier, vcDescription.vcTier)) {
       return false;
     }
@@ -575,7 +600,7 @@ public class VcDescription  {
 
   @Override
   public int hashCode() {
-    return Objects.hash(vcId, vcName, clusterId, status, resources, creatorEmail, creatorID, creatorName, vcApiUrl, vcUiUrl, historyServerUrl, livyServerUrl, safariUrl, creationTime, sparkVersion, chartValueOverrides, accessControl, smtpConfig, vcTier, sessionTimeout, sparkConfigs);
+    return Objects.hash(vcId, vcName, clusterId, status, resources, creatorEmail, creatorID, creatorName, vcApiUrl, vcUiUrl, historyServerUrl, livyServerUrl, safariUrl, creationTime, sparkVersion, chartValueOverrides, accessControl, smtpConfig, lockMode, vcTier, sessionTimeout, sparkConfigs);
   }
 
   @Override
@@ -600,6 +625,7 @@ public class VcDescription  {
     sb.append("    chartValueOverrides: ").append(toIndentedString(chartValueOverrides)).append("\n");
     sb.append("    accessControl: ").append(toIndentedString(accessControl)).append("\n");
     sb.append("    smtpConfig: ").append(toIndentedString(smtpConfig)).append("\n");
+    sb.append("    lockMode: ").append(toIndentedString(lockMode)).append("\n");
     sb.append("    vcTier: ").append(toIndentedString(vcTier)).append("\n");
     sb.append("    sessionTimeout: ").append(toIndentedString(sessionTimeout)).append("\n");
     sb.append("    sparkConfigs: ").append(toIndentedString(sparkConfigs)).append("\n");

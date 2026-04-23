@@ -23,12 +23,29 @@ import java.util.Objects;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonValue;
 import com.cloudera.cdp.client.CdpResponse;
+import com.fasterxml.jackson.core.JsonGenerator;
+import com.fasterxml.jackson.databind.SerializerProvider;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.fasterxml.jackson.databind.ser.std.StdSerializer;
+import java.io.IOException;
 
 /**
  * Request object for a list environments request.
  **/
+@JsonSerialize(using = ListEnvironmentsRequest.Serializer.class)
 @jakarta.annotation.Generated(value = "com.cloudera.cdp.client.codegen.CdpSDKJavaCodegen", date = "2024-09-03T11:22:09.163-07:00")
 public class ListEnvironmentsRequest  {
+
+  static class Serializer extends StdSerializer<ListEnvironmentsRequest> {
+    private static final long serialVersionUID = 1L;
+    Serializer() { super(ListEnvironmentsRequest.class); }
+
+    @Override
+    public void serialize(ListEnvironmentsRequest value, JsonGenerator gen, SerializerProvider provider) throws IOException {
+      gen.writeStartObject();
+      gen.writeEndObject();
+    }
+  }
 
   @Override
   public boolean equals(java.lang.Object o) {
